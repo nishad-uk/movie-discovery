@@ -165,17 +165,41 @@ render();
 </div>
 
 <script>
-document.querySelectorAll('section img').forEach(img=>{
-img.style.cursor='pointer';
-img.onclick=()=>{
-let card=img.parentElement;
-document.getElementById('movieTitle').innerText=card.querySelector('h3')?.innerText || 'Movie';
-document.getElementById('movieInfo').innerText=card.querySelector('p')?.innerText || '';
-document.getElementById('movieModal').style.display='block';
+<script>
+const movieDetails = {
+"Oppenheimer": `
+<p><b>Release:</b> 2023</p>
+<p><b>Genre:</b> Biography, Drama, History</p>
+<p><b>IMDb Rating:</b> ⭐ 8.3/10</p>
+<p><b>Story:</b> The story of J. Robert Oppenheimer and his role in the development of the atomic bomb.</p>
+`,
+"Interstellar": `
+<p><b>Release:</b> 2014</p>
+<p><b>Genre:</b> Sci-Fi, Adventure, Drama</p>
+<p><b>IMDb Rating:</b> ⭐ 8.7/10</p>
+<p><b>Story:</b> A team of explorers travels beyond this galaxy to discover a new home for humanity.</p>
+`
+};
+
+document.querySelectorAll('section img').forEach(img => {
+img.style.cursor = 'pointer';
+
+img.onclick = () => {
+let card = img.parentElement;
+let title = card.querySelector('h3').innerText;
+
+document.getElementById('movieTitle').innerText = title;
+document.getElementById('movieInfo').innerText = 'Movie Details';
+document.getElementById('movieStory').innerHTML =
+movieDetails[title] || '<p>Details coming soon...</p>';
+
+document.getElementById('movieModal').style.display = 'block';
 };
 });
-function closeMovie(){
-document.getElementById('movieModal').style.display='none';
+
+function closeMovie() {
+document.getElementById('movieModal').style.display = 'none';
 }
+</script>
 </script>
 </html>

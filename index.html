@@ -1,136 +1,126 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CineWorld | Discover Cinema</title>
+<meta name="theme-color" content="#09090c">
+<title>CineWorld — Discover Your Next Story</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#09090c;color:#fff;font-family:Arial,sans-serif}
-header{height:75px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#101014;border-bottom:1px solid #29252a;position:sticky;top:0;z-index:10}
-.logo{font-size:27px;font-weight:bold;color:#e8bd70;letter-spacing:1px}
-nav{display:flex;gap:22px}
-nav a{color:#ccc;text-decoration:none;font-size:14px}
-nav a:hover{color:#e8bd70}
-.hero{padding:75px 6%;min-height:390px;background:radial-gradient(ellipse at 80% 40%,#55313c 0%,#251c27 35%,#09090c 80%)}
-.tag{color:#e8bd70;letter-spacing:3px;font-size:11px;margin-bottom:18px}
-.hero h1{font-size:clamp(34px,6vw,58px);max-width:650px;line-height:1.1;margin-bottom:18px}
-.hero p{color:#bbb;line-height:1.7;max-width:500px;margin-bottom:25px}
-.search{width:100%;max-width:470px;padding:16px;border:1px solid #554637;border-radius:7px;background:#17171c;color:white;font-size:15px;outline:none}
-.search:focus{border-color:#e8bd70}
-main{padding:35px 6%}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
-.section-head h2{font-size:22px}
-.gold{color:#e8bd70}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:27px}
-.filter{padding:9px 17px;border:1px solid #39343a;border-radius:25px;background:#17171c;color:#ccc;cursor:pointer}
-.filter.active,.filter:hover{background:#e8bd70;color:#111;border-color:#e8bd70}
-.movies{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.card{background:#17171c;border:1px solid #29252a;border-radius:9px;overflow:hidden;transition:.25s}
-.card:hover{transform:translateY(-5px);border-color:#a9844c}
-.poster{height:245px;display:flex;align-items:end;padding:15px;background:linear-gradient(145deg,#573b4b,#17141d 75%);position:relative}
-.poster:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#09090c,transparent 65%)}
-.poster span{position:relative;color:#e8bd70;font-size:12px;letter-spacing:2px}
-.info{padding:14px}
-.info h3{font-size:15px;margin-bottom:8px}
-.info p{color:#999;font-size:12px}
-.empty{color:#aaa;padding:25px 0;display:none}
-footer{text-align:center;border-top:1px solid #29252a;padding:30px;color:#888;font-size:13px}
-@media(max-width:700px){
- header{padding:0 18px;height:65px}
- .logo{font-size:22px}
- nav{gap:12px}
- nav a{font-size:12px}
- .hero{padding:60px 20px}
- main{padding:30px 18px}
- .movies{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
- .poster{height:195px}
-}
+:root{--bg:#09090c;--panel:#141419;--panel2:#1b1b22;--gold:#e8bd70;--muted:#aaa8b2;--line:#ffffff16;--white:#f7f5f2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.5}
+button,input{font:inherit}
+button{cursor:pointer}
+header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#0d0d12;position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}
+.logo{font-family:Georgia,serif;font-size:27px;color:var(--gold);letter-spacing:.3px;text-decoration:none;font-weight:700}
+.logo span{color:#fff}
+nav{display:flex;gap:28px}
+nav a{color:#c8c5ce;text-decoration:none;font-size:14px;transition:.2s}
+nav a:hover{color:var(--gold)}
+.menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:10px;padding:8px 11px}
+.hero{padding:92px 7% 82px;min-height:440px;background:radial-gradient(ellipse at 82% 20%,#79513c55,transparent 36%),radial-gradient(ellipse at 12% 80%,#40335d66,transparent 42%),linear-gradient(120deg,#17131c,#111116 65%);border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:11px;font-weight:700;text-transform:uppercase;margin-bottom:22px}
+.hero h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(42px,7vw,72px);line-height:1.08;max-width:720px;letter-spacing:-1.5px}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{color:#bcb9c3;max-width:560px;font-size:16px;line-height:1.8;margin:22px 0 30px}
+.search-wrap{display:flex;max-width:590px;background:#1b1a20;border:1px solid #ffffff25;border-radius:13px;padding:6px;box-shadow:0 12px 35px #0005}
+.search-wrap input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:12px 14px;font-size:14px}
+.search-wrap button{background:var(--gold);color:#17120b;border:0;border-radius:9px;padding:0 20px;font-weight:700}
+main{padding:48px 7% 80px;max-width:1500px;margin:auto}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:22px}
+.section-head h2{font-family:Georgia,serif;font-size:27px;font-weight:500}
+.section-head h2 span{color:var(--gold)}
+.small-note{color:var(--muted);font-size:12px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 34px}
+.filter{border:1px solid var(--line);background:#17171d;color:#c7c4cd;border-radius:999px;padding:9px 19px;font-size:13px;transition:.2s}
+.filter.active,.filter:hover{background:var(--gold);border-color:var(--gold);color:#17120b}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:transform .25s,border-color .25s;cursor:pointer}
+.card:hover{transform:translateY(-6px);border-color:#e8bd7066}
+.poster{height:260px;position:relative;display:flex;align-items:end;padding:17px;background:linear-gradient(145deg,var(--c1),var(--c2));overflow:hidden}
+.poster:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 20%,#ffffff25,transparent 35%),linear-gradient(0deg,#000b,transparent 75%)}
+.poster:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff20;border-radius:50%;right:-60px;top:-55px;box-shadow:0 0 0 22px #ffffff08,0 0 0 44px #ffffff05}
+.poster-label{position:relative;z-index:1;font-family:Georgia,serif;font-size:22px;line-height:1.1;text-shadow:0 2px 12px #000}
+.poster-label small{display:block;font:700 9px system-ui;letter-spacing:3px;color:var(--gold);margin-bottom:8px}
+.card-info{padding:14px 15px 16px}
+.card-info h3{font-size:15px;font-weight:650;margin-bottom:5px}
+.meta{font-size:11px;color:var(--muted);display:flex;gap:9px;flex-wrap:wrap}
+.tag{color:var(--gold)}
+.empty{display:none;padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+.about{margin-top:72px;padding:30px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(120deg,#17151c,#111116)}
+.about h2{font:500 26px Georgia,serif;margin-bottom:10px}
+.about h2 span{color:var(--gold)}
+.about p{color:var(--muted);max-width:720px;font-size:14px;line-height:1.8}
+footer{padding:28px 7%;border-top:1px solid var(--line);color:#85818d;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer b{color:var(--gold);font-weight:600}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:30;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal-box{max-width:480px;width:100%;background:#18171e;border:1px solid #ffffff25;border-radius:18px;padding:26px;position:relative}
+.modal-box h2{font:500 28px Georgia,serif;margin:8px 35px 8px 0}
+.modal-box p{color:#bbb8c2;font-size:14px;line-height:1.8}
+.close{position:absolute;right:17px;top:14px;background:#ffffff12;border:0;color:white;border-radius:8px;padding:5px 10px;font-size:19px}
+.modal-meta{color:var(--gold);font-size:12px;margin-bottom:14px}
+@media(max-width:950px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.poster{height:230px}}
+@media(max-width:650px){header{height:66px;padding:0 5%}.logo{font-size:24px}nav{display:none;position:absolute;top:65px;left:0;right:0;padding:18px 5%;background:#111116;border-bottom:1px solid var(--line);flex-direction:column;gap:16px}nav.open{display:flex}.menu{display:block}.hero{padding:72px 5% 65px;min-height:420px}.hero p{font-size:14px}.hero h1{font-size:47px}main{padding:38px 5% 65px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.poster{height:205px;padding:12px}.poster-label{font-size:18px}.card-info{padding:12px}.card-info h3{font-size:13px}.section-head h2{font-size:24px}.small-note{display:none}.about{margin-top:55px;padding:22px}footer{padding:24px 5%}}
+@media(max-width:370px){.grid{grid-template-columns:1fr 1fr}.poster{height:175px}.filter{padding:8px 14px}}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">CineWorld<span class="gold">.</span></div>
-<nav>
-<a href="#">Home</a>
-<a href="#movies">Movies</a>
-<a href="#movies">Series</a>
-<a href="#movies">Anime</a>
-</nav>
+<a class="logo" href="#">Cine<span>World.</span></a>
+<button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
+<nav id="nav"><a href="#home">Home</a><a href="#discover">Discover</a><a href="#collections">Collections</a><a href="#about">About</a></nav>
 </header>
-
-<section class="hero">
-<div class="tag">YOUR WORLD OF ENTERTAINMENT</div>
-<h1>Discover Stories.<br><span class="gold">Feel Everything.</span></h1>
-<p>Explore amazing movies, TV series, anime and dramas from around the world. Find your next favourite story.</p>
-<input class="search" id="search" placeholder="Search movies, series, anime...">
+<section class="hero" id="home">
+<div class="eyebrow">Your world of entertainment</div>
+<h1>Discover Stories.<br><em>Feel Everything.</em></h1>
+<p>Explore remarkable movies, TV series, anime and dramas from around the world. Find your next favourite story.</p>
+<div class="search-wrap"><input id="search" type="search" placeholder="Search movies, series, anime..." autocomplete="off"><button id="searchBtn">Search</button></div>
 </section>
-
-<main id="movies">
-<div class="section-head">
-<h2>Explore <span class="gold">Collections</span></h2>
+<main id="discover">
+<div class="section-head"><h2>Explore <span>Collections</span></h2><div class="small-note">A handpicked world of stories</div></div>
+<div class="filters" id="filters">
+<button class="filter active" data-filter="All">All</button><button class="filter" data-filter="Movie">Movies</button><button class="filter" data-filter="Series">Series</button><button class="filter" data-filter="Anime">Anime</button><button class="filter" data-filter="Drama">Drama</button>
 </div>
-<div class="filters">
-<button class="filter active" data-cat="All">All</button>
-<button class="filter" data-cat="Movie">Movies</button>
-<button class="filter" data-cat="Series">Series</button>
-<button class="filter" data-cat="Anime">Anime</button>
-<button class="filter" data-cat="Drama">Drama</button>
-</div>
-<div class="section-head">
-<h2>Featured <span class="gold">Titles</span></h2>
-</div>
-<div class="movies" id="movieList"></div>
-<p class="empty" id="empty">No titles found. Try another search.</p>
+<div class="section-head" id="collections"><h2>Featured <span>Titles</span></h2><div class="small-note" id="count"></div></div>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty">No titles found. Try another search.</div>
+<section class="about" id="about"><h2>Stories connect <span>us all.</span></h2><p>CineWorld is a simple discovery space for people who love great storytelling. Browse across genres, explore different worlds, and keep a list of stories you want to experience.</p></section>
 </main>
-
-<footer>© 2026 CineWorld. Discover your next favourite story.</footer>
-
+<footer><div>© 2026 <b>CineWorld.</b> Made for story lovers.</div><div>Discover • Explore • Feel</div></footer>
+<div class="modal" id="modal"><div class="modal-box"><button class="close" id="closeModal" aria-label="Close">×</button><div class="eyebrow">CineWorld selection</div><h2 id="modalTitle"></h2><div class="modal-meta" id="modalMeta"></div><p id="modalDesc"></p></div></div>
 <script>
 const titles=[
-{name:"Interstellar",type:"Movie",year:"2014",color:"linear-gradient(145deg,#41536b,#111522)"},
-{name:"The Dark Knight",type:"Movie",year:"2008",color:"linear-gradient(145deg,#55505a,#111116)"},
-{name:"Breaking Bad",type:"Series",year:"2008",color:"linear-gradient(145deg,#8b733c,#211c12)"},
-{name:"Game of Thrones",type:"Series",year:"2011",color:"linear-gradient(145deg,#62424b,#181018)"},
-{name:"Attack on Titan",type:"Anime",year:"2013",color:"linear-gradient(145deg,#53604a,#151a16)"},
-{name:"Death Note",type:"Anime",year:"2006",color:"linear-gradient(145deg,#55404d,#151017)"},
-{name:"Your Name",type:"Movie",year:"2016",color:"linear-gradient(145deg,#566e91,#171b32)"},
-{name:"Dark",type:"Series",year:"2017",color:"linear-gradient(145deg,#41464c,#101215)"},
-{name:"Jujutsu Kaisen",type:"Anime",year:"2020",color:"linear-gradient(145deg,#59406a,#171020)"},
-{name:"The Shawshank Redemption",type:"Movie",year:"1994",color:"linear-gradient(145deg,#716348,#19150e)"},
-{name:"Vikings",type:"Series",year:"2013",color:"linear-gradient(145deg,#635443,#17130f)"},
-{name:"Pride and Prejudice",type:"Drama",year:"2005",color:"linear-gradient(145deg,#806b71,#21171d)"}
+{title:"Interstellar",type:"Movie",year:"2014",genre:"Sci-Fi",rating:"8.7",colors:["#1b4057","#090d19"],desc:"A journey beyond the stars, exploring love, time and the human spirit."},
+{title:"The Dark Knight",type:"Movie",year:"2008",genre:"Action • Crime",rating:"9.0",colors:["#45515b","#10151b"],desc:"A gripping story about justice, chaos and the choices that define a city."},
+{title:"The Lord of the Rings",type:"Movie",year:"2001",genre:"Fantasy • Adventure",rating:"8.9",colors:["#6b593c","#171b18"],desc:"An unforgettable journey through Middle-earth, friendship and courage."},
+{title:"Dune",type:"Movie",year:"2021",genre:"Sci-Fi • Adventure",rating:"8.0",colors:["#a16c43","#29202a"],desc:"A vast science-fiction saga set on a mysterious desert world."},
+{title:"Dark",type:"Series",year:"2017",genre:"Mystery • Sci-Fi",rating:"8.7",colors:["#314044","#10151b"],desc:"A mind-bending mystery where time, family and destiny intertwine."},
+{title:"Prison Break",type:"Series",year:"2005",genre:"Thriller • Crime",rating:"8.3",colors:["#59606a","#171a20"],desc:"A tense thriller built around loyalty, intelligence and an extraordinary plan."},
+{title:"Vikings",type:"Series",year:"2013",genre:"History • Drama",rating:"8.5",colors:["#52606b","#17202a"],desc:"A historical drama of ambition, exploration, family and legendary journeys."},
+{title:"Stranger Things",type:"Series",year:"2016",genre:"Sci-Fi • Horror",rating:"8.6",colors:["#713b4a","#17131d"],desc:"A nostalgic supernatural adventure about friendship and the unknown."},
+{title:"Attack on Titan",type:"Anime",year:"2013",genre:"Action • Drama",rating:"9.1",colors:["#665044","#151719"],desc:"An intense anime about freedom, sacrifice and the cost of survival."},
+{title:"Naruto Shippuden",type:"Anime",year:"2007",genre:"Action • Adventure",rating:"8.7",colors:["#b46b32","#29202a"],desc:"A long journey of perseverance, friendship and never giving up."},
+{title:"One Piece",type:"Anime",year:"1999",genre:"Adventure • Fantasy",rating:"9.0",colors:["#28728a","#15223b"],desc:"A grand adventure across the seas in search of the ultimate treasure."},
+{title:"Spirited Away",type:"Movie",year:"2001",genre:"Animation • Fantasy",rating:"8.6",colors:["#4d776d","#192b32"],desc:"A magical coming-of-age story filled with wonder and unforgettable characters."}
 ];
-const list=document.getElementById("movieList");
-const search=document.getElementById("search");
-const empty=document.getElementById("empty");
-let category="All";
-
+let active="All";
+const grid=document.getElementById("grid"),search=document.getElementById("search"),empty=document.getElementById("empty"),count=document.getElementById("count");
 function render(){
-const q=search.value.toLowerCase();
-const found=titles.filter(m=>(category==="All"||m.type===category)&&m.name.toLowerCase().includes(q));
-list.innerHTML=found.map(m=>`
-<div class="card">
-<div class="poster" style="background:${m.color}">
-<span>CINEWORLD ORIGINAL COLLECTION</span>
-</div>
-<div class="info">
-<h3>${m.name}</h3>
-<p>${m.type} &nbsp; • &nbsp; ${m.year}</p>
-</div>
-</div>`).join("");
-empty.style.display=found.length?"none":"block";
+ const q=search.value.trim().toLowerCase();
+ const shown=titles.filter(t=>(active==="All"||t.type===active|| (active==="Drama"&&t.genre.toLowerCase().includes("drama")))&&(`${t.title} ${t.type} ${t.genre} ${t.year}`).toLowerCase().includes(q));
+ grid.innerHTML=shown.map((t)=>`<article class="card" tabindex="0" role="button" aria-label="View ${t.title}" data-title="${t.title.replace(/"/g,"&quot;")}"><div class="poster" style="--c1:${t.colors[0]};--c2:${t.colors[1]}"><div class="poster-label"><small>${t.type.toUpperCase()} · ${t.year}</small>${t.title}</div></div><div class="card-info"><h3>${t.title}</h3><div class="meta"><span class="tag">${t.genre}</span><span>★ ${t.rating}</span></div></div></article>`).join("");
+ empty.style.display=shown.length?"none":"block";count.textContent=`${shown.length} titles`;
+ document.querySelectorAll(".card").forEach(card=>{const open=()=>showDetails(card.dataset.title);card.addEventListener("click",open);card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}})});
 }
-document.querySelectorAll(".filter").forEach(btn=>{
-btn.addEventListener("click",()=>{
-document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
-btn.classList.add("active");
-category=btn.dataset.cat;
-render();
-});
-});
-search.addEventListener("input",render);
+function showDetails(name){const t=titles.find(x=>x.title===name);if(!t)return;document.getElementById("modalTitle").textContent=t.title;document.getElementById("modalMeta").textContent=`${t.type}  •  ${t.year}  •  ${t.genre}  •  ★ ${t.rating}`;document.getElementById("modalDesc").textContent=t.desc;document.getElementById("modal").classList.add("show")}
+document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("button[data-filter]");if(!b)return;active=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()});
+search.addEventListener("input",render);document.getElementById("searchBtn").addEventListener("click",render);
+document.getElementById("closeModal").addEventListener("click",()=>document.getElementById("modal").classList.remove("show"));
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")e.currentTarget.classList.remove("show")});
+document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("nav").classList.toggle("open"));
+document.querySelectorAll("#nav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("nav").classList.remove("open")));
 render();
 </script>
 </body>

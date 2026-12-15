@@ -1,49 +1,137 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CineWorld | Movie Discovery</title>
+<title>CineWorld | Discover Cinema</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#101014;color:white;font-family:Arial,sans-serif}
-header{background:#19191f;padding:22px;display:flex;justify-content:space-between;align-items:center}
-.logo{color:#e7b75b;font-size:25px;font-weight:bold}
-nav a{color:white;text-decoration:none;margin-left:12px}
-.hero{padding:65px 22px;background:linear-gradient(120deg,#493044,#101014)}
-.hero h1{font-size:32px;margin-bottom:15px}
-.hero p{color:#ccc;margin-bottom:22px}
-.search{width:100%;padding:15px;border-radius:8px;border:1px solid #555;background:#222;color:white}
-section{padding:30px 22px}
-section h2{margin-bottom:20px}
-.movies{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.movie{background:#202027;border-radius:10px;overflow:hidden}
-.poster{height:170px;background:linear-gradient(145deg,#70445c,#191923);display:flex;align-items:center;justify-content:center;color:#e7b75b;font-weight:bold}
-.movie h3{padding:12px;font-size:15px}
-footer{text-align:center;padding:25px;color:#888}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#09090c;color:#fff;font-family:Arial,sans-serif}
+header{height:75px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#101014;border-bottom:1px solid #29252a;position:sticky;top:0;z-index:10}
+.logo{font-size:27px;font-weight:bold;color:#e8bd70;letter-spacing:1px}
+nav{display:flex;gap:22px}
+nav a{color:#ccc;text-decoration:none;font-size:14px}
+nav a:hover{color:#e8bd70}
+.hero{padding:75px 6%;min-height:390px;background:radial-gradient(ellipse at 80% 40%,#55313c 0%,#251c27 35%,#09090c 80%)}
+.tag{color:#e8bd70;letter-spacing:3px;font-size:11px;margin-bottom:18px}
+.hero h1{font-size:clamp(34px,6vw,58px);max-width:650px;line-height:1.1;margin-bottom:18px}
+.hero p{color:#bbb;line-height:1.7;max-width:500px;margin-bottom:25px}
+.search{width:100%;max-width:470px;padding:16px;border:1px solid #554637;border-radius:7px;background:#17171c;color:white;font-size:15px;outline:none}
+.search:focus{border-color:#e8bd70}
+main{padding:35px 6%}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.section-head h2{font-size:22px}
+.gold{color:#e8bd70}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:27px}
+.filter{padding:9px 17px;border:1px solid #39343a;border-radius:25px;background:#17171c;color:#ccc;cursor:pointer}
+.filter.active,.filter:hover{background:#e8bd70;color:#111;border-color:#e8bd70}
+.movies{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.card{background:#17171c;border:1px solid #29252a;border-radius:9px;overflow:hidden;transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:#a9844c}
+.poster{height:245px;display:flex;align-items:end;padding:15px;background:linear-gradient(145deg,#573b4b,#17141d 75%);position:relative}
+.poster:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#09090c,transparent 65%)}
+.poster span{position:relative;color:#e8bd70;font-size:12px;letter-spacing:2px}
+.info{padding:14px}
+.info h3{font-size:15px;margin-bottom:8px}
+.info p{color:#999;font-size:12px}
+.empty{color:#aaa;padding:25px 0;display:none}
+footer{text-align:center;border-top:1px solid #29252a;padding:30px;color:#888;font-size:13px}
+@media(max-width:700px){
+ header{padding:0 18px;height:65px}
+ .logo{font-size:22px}
+ nav{gap:12px}
+ nav a{font-size:12px}
+ .hero{padding:60px 20px}
+ main{padding:30px 18px}
+ .movies{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .poster{height:195px}
+}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">CineWorld</div>
-<nav><a href="#">Home</a><a href="#">Movies</a><a href="#">Anime</a></nav>
+<div class="logo">CineWorld<span class="gold">.</span></div>
+<nav>
+<a href="#">Home</a>
+<a href="#movies">Movies</a>
+<a href="#movies">Series</a>
+<a href="#movies">Anime</a>
+</nav>
 </header>
-<div class="hero">
-<h1>Discover Your Next Movie</h1>
-<p>Movies, Series, Anime & Drama — All in One Place.</p>
-<input class="search" placeholder="Search movies, series, anime...">
-</div>
-<section>
-<h2>Trending Movies</h2>
-<div class="movies">
-<div class="movie"><div class="poster">MOVIE 01</div><h3>Popular Movie</h3></div>
-<div class="movie"><div class="poster">MOVIE 02</div><h3>Latest Movie</h3></div>
-<div class="movie"><div class="poster">MOVIE 03</div><h3>Top Rated Movie</h3></div>
-<div class="movie"><div class="poster">MOVIE 04</div><h3>Featured Movie</h3></div>
-</div>
+
+<section class="hero">
+<div class="tag">YOUR WORLD OF ENTERTAINMENT</div>
+<h1>Discover Stories.<br><span class="gold">Feel Everything.</span></h1>
+<p>Explore amazing movies, TV series, anime and dramas from around the world. Find your next favourite story.</p>
+<input class="search" id="search" placeholder="Search movies, series, anime...">
 </section>
-<footer>© 2026 CineWorld. All rights reserved.</footer>
+
+<main id="movies">
+<div class="section-head">
+<h2>Explore <span class="gold">Collections</span></h2>
+</div>
+<div class="filters">
+<button class="filter active" data-cat="All">All</button>
+<button class="filter" data-cat="Movie">Movies</button>
+<button class="filter" data-cat="Series">Series</button>
+<button class="filter" data-cat="Anime">Anime</button>
+<button class="filter" data-cat="Drama">Drama</button>
+</div>
+<div class="section-head">
+<h2>Featured <span class="gold">Titles</span></h2>
+</div>
+<div class="movies" id="movieList"></div>
+<p class="empty" id="empty">No titles found. Try another search.</p>
+</main>
+
+<footer>© 2026 CineWorld. Discover your next favourite story.</footer>
+
+<script>
+const titles=[
+{name:"Interstellar",type:"Movie",year:"2014",color:"linear-gradient(145deg,#41536b,#111522)"},
+{name:"The Dark Knight",type:"Movie",year:"2008",color:"linear-gradient(145deg,#55505a,#111116)"},
+{name:"Breaking Bad",type:"Series",year:"2008",color:"linear-gradient(145deg,#8b733c,#211c12)"},
+{name:"Game of Thrones",type:"Series",year:"2011",color:"linear-gradient(145deg,#62424b,#181018)"},
+{name:"Attack on Titan",type:"Anime",year:"2013",color:"linear-gradient(145deg,#53604a,#151a16)"},
+{name:"Death Note",type:"Anime",year:"2006",color:"linear-gradient(145deg,#55404d,#151017)"},
+{name:"Your Name",type:"Movie",year:"2016",color:"linear-gradient(145deg,#566e91,#171b32)"},
+{name:"Dark",type:"Series",year:"2017",color:"linear-gradient(145deg,#41464c,#101215)"},
+{name:"Jujutsu Kaisen",type:"Anime",year:"2020",color:"linear-gradient(145deg,#59406a,#171020)"},
+{name:"The Shawshank Redemption",type:"Movie",year:"1994",color:"linear-gradient(145deg,#716348,#19150e)"},
+{name:"Vikings",type:"Series",year:"2013",color:"linear-gradient(145deg,#635443,#17130f)"},
+{name:"Pride and Prejudice",type:"Drama",year:"2005",color:"linear-gradient(145deg,#806b71,#21171d)"}
+];
+const list=document.getElementById("movieList");
+const search=document.getElementById("search");
+const empty=document.getElementById("empty");
+let category="All";
+
+function render(){
+const q=search.value.toLowerCase();
+const found=titles.filter(m=>(category==="All"||m.type===category)&&m.name.toLowerCase().includes(q));
+list.innerHTML=found.map(m=>`
+<div class="card">
+<div class="poster" style="background:${m.color}">
+<span>CINEWORLD ORIGINAL COLLECTION</span>
+</div>
+<div class="info">
+<h3>${m.name}</h3>
+<p>${m.type} &nbsp; • &nbsp; ${m.year}</p>
+</div>
+</div>`).join("");
+empty.style.display=found.length?"none":"block";
+}
+document.querySelectorAll(".filter").forEach(btn=>{
+btn.addEventListener("click",()=>{
+document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+category=btn.dataset.cat;
+render();
+});
+});
+search.addEventListener("input",render);
+render();
+</script>
 </body>
 </html>

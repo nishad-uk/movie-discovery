@@ -154,4 +154,25 @@ render();
 
 </div>
 </section>
+<div id="movieModal" style="display:none;position:fixed;inset:0;background:#080808ee;color:white;z-index:999;padding:25px;overflow:auto">
+<button onclick="closeMovie()" style="float:right;background:#d4af37;padding:10px;border:0;border-radius:6px">✕ Close</button>
+<h2 id="movieTitle" style="color:#d4af37"></h2>
+<p id="movieInfo"></p>
+<p id="movieStory">Movie details coming soon...</p>
+</div>
+
+<script>
+document.querySelectorAll('section img').forEach(img=>{
+img.style.cursor='pointer';
+img.onclick=()=>{
+let card=img.parentElement;
+document.getElementById('movieTitle').innerText=card.querySelector('h3')?.innerText || 'Movie';
+document.getElementById('movieInfo').innerText=card.querySelector('p')?.innerText || '';
+document.getElementById('movieModal').style.display='block';
+};
+});
+function closeMovie(){
+document.getElementById('movieModal').style.display='none';
+}
+</script>
 </html>

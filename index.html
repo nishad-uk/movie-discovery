@@ -1,1 +1,49 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineWorld | Movie Discovery</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#101014;color:white;font-family:Arial,sans-serif}
+header{background:#19191f;padding:22px;display:flex;justify-content:space-between;align-items:center}
+.logo{color:#e7b75b;font-size:25px;font-weight:bold}
+nav a{color:white;text-decoration:none;margin-left:12px}
+.hero{padding:65px 22px;background:linear-gradient(120deg,#493044,#101014)}
+.hero h1{font-size:32px;margin-bottom:15px}
+.hero p{color:#ccc;margin-bottom:22px}
+.search{width:100%;padding:15px;border-radius:8px;border:1px solid #555;background:#222;color:white}
+section{padding:30px 22px}
+section h2{margin-bottom:20px}
+.movies{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.movie{background:#202027;border-radius:10px;overflow:hidden}
+.poster{height:170px;background:linear-gradient(145deg,#70445c,#191923);display:flex;align-items:center;justify-content:center;color:#e7b75b;font-weight:bold}
+.movie h3{padding:12px;font-size:15px}
+footer{text-align:center;padding:25px;color:#888}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">CineWorld</div>
+<nav><a href="#">Home</a><a href="#">Movies</a><a href="#">Anime</a></nav>
+</header>
+<div class="hero">
+<h1>Discover Your Next Movie</h1>
+<p>Movies, Series, Anime & Drama — All in One Place.</p>
+<input class="search" placeholder="Search movies, series, anime...">
+</div>
+<section>
+<h2>Trending Movies</h2>
+<div class="movies">
+<div class="movie"><div class="poster">MOVIE 01</div><h3>Popular Movie</h3></div>
+<div class="movie"><div class="poster">MOVIE 02</div><h3>Latest Movie</h3></div>
+<div class="movie"><div class="poster">MOVIE 03</div><h3>Top Rated Movie</h3></div>
+<div class="movie"><div class="poster">MOVIE 04</div><h3>Featured Movie</h3></div>
+</div>
+</section>
+<footer>© 2026 CineWorld. All rights reserved.</footer>
+</body>
+</html>

@@ -202,4 +202,49 @@ document.getElementById('movieModal').style.display = 'none';
 }
 </script>
 </script>
-</html>
+</script>
+</script>
+
+
+<script>
+const API = "https://steep-leaf-4c93.hasannishadtonmoi.workers.dev";
+
+async function loadTrendingMovies() {
+  try {
+    const response = await fetch(API + "/trending");
+    if (!response.ok) throw new Error("API error");
+
+    const data = await response.json();
+    const grid = document.querySelector("section div[style*='grid']");
+
+    if (!grid || !data.results) return;
+
+    grid.innerHTML = "";
+
+    data.results.slice(0, 20).forEach(movie => {
+      const card = document.createElement("div");
+
+      card.innerHTML = `
+        <img
+          src="https://image.tmdb.org/t/p/w500${movie.poster_path || ""}"
+          alt="${movie.title}"
+          style="width:100%;border-radius:12px;"
+        >
+        <h3>${movie.title}</h3>
+        <p>⭐ ${Number(movie.vote_average).toFixed(1)}</p>
+      `;
+
+      grid.appendChild(card);
+    });
+  } catch (error) {
+    console.error("Movie loading failed:", error);
+  }
+}
+
+loadTrendingMovies();
+</script>
+
+
+</script>
+</body>
+</html> 

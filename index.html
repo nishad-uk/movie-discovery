@@ -124,6 +124,14 @@ document.querySelectorAll("#nav a").forEach(a=>a.addEventListener("click",()=>do
 render();
 </script>
 </body>
+<div style="padding:20px;background:#080808;">
+  <input
+    id="movieSearch"
+    type="text"
+    placeholder="Search movies..."
+    style="width:100%;padding:15px;border-radius:10px;border:1px solid #d4af37;background:#151515;color:white;font-size:16px;"
+  >
+</div>
 <section style="padding:20px;color:white;background:#080808">
 <h2 style="color:#d4af37">Popular Movies</h2>
 <div id="movieGrid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:15px">
@@ -264,6 +272,64 @@ grid.appendChild(card);
     console.error("Movie loading failed:", error);
   }
 }
+
+const searchInput = document.getElementById("movieSearch");
+
+searchInput.addEventListener("input", async () => {
+  const query = searchInput.value.trim();
+  const grid = document.getElementById("movieGrid");
+
+  if (query.length === 0) {
+    loadTrendingMovies();
+    return;
+  }
+
+  if (query.length < 2) return;
+
+  try {
+    const response = await fetch(
+      API + "/search?query=" + encodeURIComponent(query)
+    );
+
+    const data = await response.json();
+    grid.innerHTML = "";
+
+    data.results.forEach(movie => {
+      const card = document.createElement("div");
+      card.style.cursor = "pointer";
+
+      card.innerHTML = `
+        <img
+          src="https://image.tmdb.org/t/p/w500${movie.poster_path || ""}"
+          style="width:100%;border-radius:12px;"
+        >
+        <h3>${movie.title}</h3>
+        <p>⭐ ${Number(movie.vote_average).toFixed(1)}</p>
+      `;
+
+      card.onclick = async () => {
+        const result = await fetch(API + "/movie/" + movie.id);
+        const details = await result.json();
+
+        document.getElementById("movieTitle").innerText = details.title;
+        document.getElementById("movieInfo").innerText =
+          "Release: " + (details.release_date || "Unknown") +
+          " | Rating: ⭐ " + Number(details.vote_average || 0).toFixed(1);
+
+        document.getElementById("movieStory").innerHTML =
+          "<p>" + (details.overview || "No story available.") + "</p>";
+
+        document.getElementById("movieModal").style.display = "block";
+      };
+
+      grid.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error("Search failed:", error);
+  }
+});
+
 
 loadTrendingMovies();
 </script>

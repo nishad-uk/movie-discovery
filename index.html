@@ -126,7 +126,7 @@ render();
 </body>
 <section style="padding:20px;color:white;background:#080808">
 <h2 style="color:#d4af37">Popular Movies</h2>
-<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:15px">
+<div id="movieGrid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:15px">
 
 <div>
 <img src="https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg" style="width:100%;border-radius:10px">
@@ -164,7 +164,6 @@ render();
 <p><b>Story:</b> A team of explorers travels beyond this galaxy to discover a new home for humanity.</p>
 </div>
 
-<script>
 <script>
 const movieDetails = {
 "Oppenheimer": `
@@ -215,8 +214,8 @@ async function loadTrendingMovies() {
     if (!response.ok) throw new Error("API error");
 
     const data = await response.json();
-    const grid = document.querySelector("section div[style*='grid']");
-
+    
+const grid = document.getElementById("movieGrid");
     if (!grid || !data.results) return;
 
     grid.innerHTML = "";

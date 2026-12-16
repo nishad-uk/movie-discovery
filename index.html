@@ -223,17 +223,42 @@ const grid = document.getElementById("movieGrid");
     data.results.slice(0, 20).forEach(movie => {
       const card = document.createElement("div");
 
-      card.innerHTML = `
-        <img
-          src="https://image.tmdb.org/t/p/w500${movie.poster_path || ""}"
-          alt="${movie.title}"
-          style="width:100%;border-radius:12px;"
-        >
-        <h3>${movie.title}</h3>
-        <p>⭐ ${Number(movie.vote_average).toFixed(1)}</p>
-      `;
+     
+card.style.cursor = "pointer";
 
-      grid.appendChild(card);
+card.innerHTML = `
+  <img
+    src="https://image.tmdb.org/t/p/w500${movie.poster_path || ""}"
+    alt="${movie.title}"
+    style="width:100%;border-radius:12px;"
+  >
+  <h3>${movie.title}</h3>
+  <p>⭐ ${Number(movie.vote_average).toFixed(1)}</p>
+`;
+
+card.onclick = async () => {
+  try {
+    const response = await fetch(API + "/movie/" + movie.id);
+    const details = await response.json();
+
+    document.getElementById("movieTitle").innerText =
+      details.title || movie.title;
+
+    document.getElementById("movieInfo").innerText =
+      "Release: " + (details.release_date || "Unknown") +
+      " | Rating: ⭐ " + Number(details.vote_average || 0).toFixed(1);
+
+    document.getElementById("movieStory").innerHTML =
+      "<p>" + (details.overview || "No story available.") + "</p>";
+
+    document.getElementById("movieModal").style.display = "block";
+  } catch (error) {
+    alert("Movie details could not be loaded.");
+  }
+};
+
+grid.appendChild(card);
+
     });
   } catch (error) {
     console.error("Movie loading failed:", error);
